@@ -1,241 +1,467 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-  <meta charset="UTF-8">
-  <title>Admin Paneli</title>
 
-  <style>
-    body{
-      font-family: Arial;
-      background:#f4f6f8;
-      margin:0;
-    }
+<meta charset="UTF-8">
 
-    header{
-      background:#222;
-      color:white;
-      padding:15px;
-      text-align:center;
-    }
+<title>Admin Paneli</title>
 
-    .container{
-      width:95%;
-      margin:auto;
-      margin-top:20px;
-    }
+<style>
 
-    .tabs{
-      display:flex;
-      gap:10px;
-      margin-bottom:10px;
-    }
+body{
+  font-family: Arial;
+  background:#f4f6f8;
+  margin:0;
+}
 
-    .tab{
-      padding:10px 20px;
-      background:#ddd;
-      cursor:pointer;
-      border-radius:6px;
-    }
+header{
+  background:#222;
+  color:white;
+  padding:15px;
+  text-align:center;
+}
 
-    .tab.active{
-      background:#4a90e2;
-      color:white;
-    }
+.container{
+  width:95%;
+  margin:auto;
+  margin-top:20px;
+}
 
-    .tab-content{
-      display:none;
-      background:white;
-      padding:15px;
-      border-radius:10px;
-      box-shadow:0 0 10px rgba(0,0,0,0.1);
-    }
+.tabs{
+  display:flex;
+  gap:10px;
+  margin-bottom:10px;
+}
 
-    .tab-content.active{
-      display:block;
-    }
+.tab{
+  padding:10px 20px;
+  background:#ddd;
+  cursor:pointer;
+  border-radius:6px;
+}
 
-    table{
-      width:100%;
-      border-collapse:collapse;
-    }
+.tab.active{
+  background:#4a90e2;
+  color:white;
+}
 
-    th,td{
-      border:1px solid #ddd;
-      padding:8px;
-      text-align:center;
-    }
+.tab-content{
+  display:none;
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
 
-    input{
-      width:60px;
-      text-align:center;
-    }
+.tab-content.active{
+  display:block;
+}
 
-    .logout{
-      float:right;
-      color:white;
-      text-decoration:none;
-      margin-right:20px;
-    }
-  </style>
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-bottom:30px;
+}
+
+th,td{
+  border:1px solid #ddd;
+  padding:8px;
+  text-align:center;
+}
+
+th{
+  background:#3498db;
+  color:white;
+}
+
+input{
+  width:60px;
+  text-align:center;
+}
+
+.logout{
+  float:right;
+  color:white;
+  text-decoration:none;
+  margin-right:20px;
+}
+
+.lesson-title{
+  background:#eee;
+  padding:10px;
+  font-weight:bold;
+  margin-top:20px;
+  border-radius:6px;
+}
+
+.area-title{
+  margin-top:25px;
+  padding:10px;
+  background:#ddd;
+  border-radius:6px;
+}
+
+</style>
+
 </head>
 
 <body>
 
 <header>
-  <a class="logout" href="{{ url_for('logout') }}">Çıkış Yap</a>
-  <h2>Admin Paneli</h2>
+
+<a class="logout"
+href="{{ url_for('logout') }}">
+Çıkış Yap
+</a>
+
+<h2>Admin Paneli</h2>
+
 </header>
+
 
 <div class="container">
 
+
 <div class="tabs">
-  <div class="tab active" onclick="showTab('d1')">1. Dönem</div>
-  <div class="tab" onclick="showTab('d2')">2. Dönem</div>
+
+<div class="tab active"
+onclick="showTab('d1')">
+
+1. Dönem
+
 </div>
 
+<div class="tab"
+onclick="showTab('d2')">
+
+2. Dönem
+
+</div>
+
+</div>
+
+
+<!-- ================================================= -->
 <!-- 1. DÖNEM -->
+<!-- ================================================= -->
+
 <div id="d1" class="tab-content active">
+
 <form method="post">
-<input type="hidden" name="form_type" value="1">
+
+<input type="hidden"
+name="form_type"
+value="1">
+
+
+{% for area, area_dersleri in dersler.items() %}
+
+<div class="area-title">
+
+{{ area }}
+
+</div>
+
+
+{% for ders in area_dersleri %}
+
+<div class="lesson-title">
+
+{{ ders }}
+
+</div>
+
 
 <table>
+
 <tr>
+
 <th>Öğrenci</th>
+<th>Seviye</th>
 <th>1.Yazılı</th>
 <th>2.Yazılı</th>
 <th>1.Perf</th>
 <th>2.Perf</th>
 <th>Ortalama</th>
+
 </tr>
+
 
 {% for u, info in users.items() %}
-{% if info.role == "student" %}
+
+{% if info.role == "student"
+and info.area == area %}
+
 <tr>
+
 <td>{{ u }}</td>
 
-{% for k in ["yazili1","yazili2","perf1","perf2"] %}
+<td>{{ info.level }}</td>
+
+
+{% for key in [
+"yazili1",
+"yazili2",
+"perf1",
+"perf2"
+] %}
+
 <td>
-<input name="grades_1_{{u}}_{{k}}"
-value="{{ info.grades['1_donem'][k] if info.grades['1_donem'][k] is not none else '' }}">
+
+<input
+name="grades_1_{{u}}_{{ders}}_{{key}}"
+value="{{
+info.grades[ders]['1_donem'][key]
+if info.grades[ders]['1_donem'][key] is not none
+else ''
+}}">
+
 </td>
+
 {% endfor %}
 
-<td>{{ ([
-info.grades['1_donem']['yazili1'],
-info.grades['1_donem']['yazili2'],
-info.grades['1_donem']['perf1'],
-info.grades['1_donem']['perf2']
-] | select('number') | list | sum / ([
-info.grades['1_donem']['yazili1'],
-info.grades['1_donem']['yazili2'],
-info.grades['1_donem']['perf1'],
-info.grades['1_donem']['perf2']
-] | select('number') | list | length)) if ([
-info.grades['1_donem']['yazili1'],
-info.grades['1_donem']['yazili2'],
-info.grades['1_donem']['perf1'],
-info.grades['1_donem']['perf2']
-] | select('number') | list) else "" }}</td>
+
+<td>
+
+{% set values = [
+info.grades[ders]['1_donem']['yazili1'],
+info.grades[ders]['1_donem']['yazili2'],
+info.grades[ders]['1_donem']['perf1'],
+info.grades[ders]['1_donem']['perf2']
+] | select('number') | list %}
+
+{% if values %}
+
+{{ (values | sum / values | length) | round(2) }}
+
+{% else %}
+
+-
+
+{% endif %}
+
+</td>
 
 </tr>
+
 {% endif %}
+
 {% endfor %}
+
 </table>
 
+{% endfor %}
+
+{% endfor %}
+
+
 <br>
-<button type="submit">Kaydet</button>
+
+<button type="submit">
+Kaydet
+</button>
+
 </form>
+
 </div>
 
+
+<!-- ================================================= -->
 <!-- 2. DÖNEM -->
+<!-- ================================================= -->
+
 <div id="d2" class="tab-content">
+
 <form method="post">
-<input type="hidden" name="form_type" value="2">
+
+<input type="hidden"
+name="form_type"
+value="2">
+
+
+{% for area, area_dersleri in dersler.items() %}
+
+<div class="area-title">
+
+{{ area }}
+
+</div>
+
+
+{% for ders in area_dersleri %}
+
+<div class="lesson-title">
+
+{{ ders }}
+
+</div>
+
 
 <table>
+
 <tr>
+
 <th>Öğrenci</th>
+<th>Seviye</th>
 <th>1.Yazılı</th>
 <th>2.Yazılı</th>
 <th>1.Perf</th>
 <th>2.Perf</th>
 <th>Proje</th>
-<th>2.Dönem Ort</th>
+<th>2.Dönem Ort.</th>
 <th>Yıl Sonu</th>
+
 </tr>
+
 
 {% for u, info in users.items() %}
-{% if info.role == "student" %}
+
+{% if info.role == "student"
+and info.area == area %}
+
 <tr>
+
 <td>{{ u }}</td>
 
-{% for k in ["yazili1","yazili2","perf1","perf2","proje"] %}
+<td>{{ info.level }}</td>
+
+
+{% for key in [
+"yazili1",
+"yazili2",
+"perf1",
+"perf2",
+"proje"
+] %}
+
 <td>
-<input name="grades_2_{{u}}_{{k}}"
-value="{{ info.grades['2_donem'][k] if info.grades['2_donem'][k] is not none else '' }}">
+
+<input
+name="grades_2_{{u}}_{{ders}}_{{key}}"
+value="{{
+info.grades[ders]['2_donem'][key]
+if info.grades[ders]['2_donem'][key] is not none
+else ''
+}}">
+
 </td>
+
 {% endfor %}
 
-<td>{{ ([
-info.grades['2_donem']['yazili1'],
-info.grades['2_donem']['yazili2'],
-info.grades['2_donem']['perf1'],
-info.grades['2_donem']['perf2'],
-info.grades['2_donem']['proje']
-] | select('number') | list | sum / ([
-info.grades['2_donem']['yazili1'],
-info.grades['2_donem']['yazili2'],
-info.grades['2_donem']['perf1'],
-info.grades['2_donem']['perf2'],
-info.grades['2_donem']['proje']
-] | select('number') | list | length)) if ([
-info.grades['2_donem']['yazili1'],
-info.grades['2_donem']['yazili2'],
-info.grades['2_donem']['perf1'],
-info.grades['2_donem']['perf2'],
-info.grades['2_donem']['proje']
-] | select('number') | list) else "" }}</td>
 
 <td>
-{% set a1 = ([
-info.grades['1_donem']['yazili1'],
-info.grades['1_donem']['yazili2'],
-info.grades['1_donem']['perf1'],
-info.grades['1_donem']['perf2']
-] | select('number') | list | sum / 4) %}
 
-{% set a2 = ([
-info.grades['2_donem']['yazili1'],
-info.grades['2_donem']['yazili2'],
-info.grades['2_donem']['perf1'],
-info.grades['2_donem']['perf2'],
-info.grades['2_donem']['proje']
-] | select('number') | list | sum / 5) %}
+{% set values2 = [
+info.grades[ders]['2_donem']['yazili1'],
+info.grades[ders]['2_donem']['yazili2'],
+info.grades[ders]['2_donem']['perf1'],
+info.grades[ders]['2_donem']['perf2'],
+info.grades[ders]['2_donem']['proje']
+] | select('number') | list %}
 
-{{ ((a1 + a2) / 2) | round(2) }}
+{% if values2 %}
+
+{{ (values2 | sum / values2 | length) | round(2) }}
+
+{% else %}
+
+-
+
+{% endif %}
+
+</td>
+
+
+<td>
+
+{% set v1 = [
+info.grades[ders]['1_donem']['yazili1'],
+info.grades[ders]['1_donem']['yazili2'],
+info.grades[ders]['1_donem']['perf1'],
+info.grades[ders]['1_donem']['perf2']
+] | select('number') | list %}
+
+{% set v2 = [
+info.grades[ders]['2_donem']['yazili1'],
+info.grades[ders]['2_donem']['yazili2'],
+info.grades[ders]['2_donem']['perf1'],
+info.grades[ders]['2_donem']['perf2'],
+info.grades[ders]['2_donem']['proje']
+] | select('number') | list %}
+
+
+{% if v1 and v2 %}
+
+{{ (((v1 | sum / v1 | length) +
+(v2 | sum / v2 | length)) / 2) | round(2) }}
+
+{% elif v1 %}
+
+{{ (v1 | sum / v1 | length) | round(2) }}
+
+{% elif v2 %}
+
+{{ (v2 | sum / v2 | length) | round(2) }}
+
+{% else %}
+
+-
+
+{% endif %}
+
 </td>
 
 </tr>
+
 {% endif %}
+
 {% endfor %}
+
 </table>
 
+{% endfor %}
+
+{% endfor %}
+
+
 <br>
-<button type="submit">Kaydet</button>
+
+<button type="submit">
+Kaydet
+</button>
+
 </form>
+
 </div>
 
 </div>
+
 
 <script>
-function showTab(id){
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
 
-  document.querySelector(`[onclick="showTab('${id}')"]`).classList.add('active');
-  document.getElementById(id).classList.add('active');
+function showTab(id){
+
+  document.querySelectorAll('.tab')
+  .forEach(t =>
+    t.classList.remove('active')
+  );
+
+  document.querySelectorAll('.tab-content')
+  .forEach(c =>
+    c.classList.remove('active')
+  );
+
+  document.querySelector(
+    `[onclick="showTab('${id}')"]`
+  ).classList.add('active');
+
+  document.getElementById(id)
+  .classList.add('active');
 }
+
 </script>
 
 </body>
+
 </html>

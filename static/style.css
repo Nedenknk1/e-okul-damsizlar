@@ -51,7 +51,10 @@ body {
 
 /* Responsive */
 @media screen and (max-width: 500px) {
-    .login-container { width: 90%; margin: 80px auto; }
+    .login-container {
+        width: 90%;
+        margin: 80px auto;
+    }
 }
 
 /* Öğrenci panel container */
@@ -100,7 +103,7 @@ body {
     display: block;
 }
 
-/* Grid 2x2 */
+/* Grid */
 .grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -132,6 +135,42 @@ body {
     margin-top: 10px;
 }
 
+/* ================================================= */
+/* YENİ DERS KARTLARI */
+/* ================================================= */
+
+.lesson-card {
+    background: #ecf0f1;
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.lesson-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.lesson-grades {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.lesson-grade {
+    background: white;
+    padding: 8px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.lesson-average {
+    text-align: right;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
 /* Admin Paneli Tablo */
 .admin-table {
     width: 100%;
@@ -139,7 +178,8 @@ body {
     margin-bottom: 15px;
 }
 
-.admin-table th, .admin-table td {
+.admin-table th,
+.admin-table td {
     border: 1px solid #ccc;
     padding: 6px 8px;
     text-align: center;
@@ -164,4 +204,19 @@ body {
     color: #555;
     margin-bottom: 2px;
     font-weight: bold;
+}
+
+/* Yeni ders başlıkları */
+.area-title {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #ddd;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.lesson-title {
+    padding: 8px;
+    background-color: #f1f1f1;
+    border-radius: 5px;
 }

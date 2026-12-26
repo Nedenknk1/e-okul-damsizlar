@@ -7,80 +7,227 @@
   "Yiğit": {
     "password": "0205",
     "role": "student",
-    "level": "2. Seviye",
+    "level": "3. Seviye",
+    "area": "O",
     "grades": {
-      "1_donem": {
-        "yazili1": 55.0,
-        "yazili2": 43.0,
-        "perf1": 68.0,
-        "perf2": 79.0
+      "Seçmeli Unsurlar - 1": {
+        "1_donem": {
+          "yazili1": 61.0,
+          "yazili2": null,
+          "perf1": 55.0,
+          "perf2": null
+        },
+        "2_donem": {
+          "yazili1": null,
+          "yazili2": null,
+          "perf1": null,
+          "perf2": null,
+          "proje": null
+        }
       },
-      "2_donem": {
-        "yazili1": 69.0,
-        "yazili2": null,
-        "perf1": 47.0,
-        "perf2": null,
-        "proje": null
+      "Seçmeli Unsurlar - 2": {
+        "1_donem": {
+          "yazili1": 73.0,
+          "yazili2": null,
+          "perf1": 50.0,
+          "perf2": null
+        },
+        "2_donem": {
+          "yazili1": null,
+          "yazili2": null,
+          "perf1": null,
+          "perf2": null,
+          "proje": null
+        }
+      },
+      "Şampiyonların Özellikleri": {
+        "1_donem": {
+          "yazili1": 76.0,
+          "yazili2": null,
+          "perf1": 55.0,
+          "perf2": null
+        },
+        "2_donem": {
+          "yazili1": null,
+          "yazili2": null,
+          "perf1": null,
+          "perf2": null,
+          "proje": null
+        }
       }
     }
   },
   "Berke": {
     "password": "0895",
     "role": "student",
-    "level": "1. Seviye",
+    "level": "3. Seviye",
+    "area": "EA",
     "grades": {
-      "1_donem": {
-        "yazili1": 75.0,
-        "yazili2": 82.0,
-        "perf1": 61.0,
-        "perf2": 50.0
+      "League of Legends İlmihali": {
+        "1_donem": {
+          "yazili1": 33.0,
+          "yazili2": null,
+          "perf1": 65.0,
+          "perf2": null
+        },
+        "2_donem": {
+          "yazili1": null,
+          "yazili2": null,
+          "perf1": null,
+          "perf2": null,
+          "proje": null
+        }
       },
-      "2_donem": {
-        "yazili1": 63.0,
-        "yazili2": null,
-        "perf1": 70.0,
-        "perf2": null,
-        "proje": 70.0
+      "Seçmeli Unsurlar - 1": {
+        "1_donem": {
+          "yazili1": 59.0,
+          "yazili2": null,
+          "perf1": 60.0,
+          "perf2": null
+        },
+        "2_donem": {
+          "yazili1": null,
+          "yazili2": null,
+          "perf1": null,
+          "perf2": null,
+          "proje": null
+        }
+      },
+      "Seçmeli Runeterra:Fizyoloji": {
+        "1_donem": {
+          "yazili1": 74.0,
+          "yazili2": null,
+          "perf1": 50.0,
+          "perf2": null
+        },
+        "2_donem": {
+          "yazili1": null,
+          "yazili2": null,
+          "perf1": null,
+          "perf2": null,
+          "proje": null
+        }
+      },
+      "Runeterra Tarihi": {
+        "1_donem": {
+          "yazili1": 31.0,
+          "yazili2": null,
+          "perf1": 10.0,
+          "perf2": null
+        },
+        "2_donem": {
+          "yazili1": null,
+          "yazili2": null,
+          "perf1": null,
+          "perf2": null,
+          "proje": null
+        }
       }
     }
   },
   "Emre": {
     "password": "1234",
     "role": "student",
-    "level": "2. Seviye",
+    "level": "3. Seviye",
+    "area": "O",
     "grades": {
-      "1_donem": {
-        "yazili1": 55.0,
-        "yazili2": 79.0,
-        "perf1": 64.0,
-        "perf2": 59.0
+      "Seçmeli Unsurlar - 1": {
+        "1_donem": {
+          "yazili1": 86.0,
+          "yazili2": null,
+          "perf1": 80.0,
+          "perf2": null
+        },
+        "2_donem": {
+          "yazili1": null,
+          "yazili2": null,
+          "perf1": null,
+          "perf2": null,
+          "proje": null
+        }
       },
-      "2_donem": {
-        "yazili1": 70.0,
-        "yazili2": null,
-        "perf1": 75.0,
-        "perf2": null,
-        "proje": null
+      "Seçmeli Unsurlar - 2": {
+        "1_donem": {
+          "yazili1": 86.0,
+          "yazili2": null,
+          "perf1": 90.0,
+          "perf2": null
+        },
+        "2_donem": {
+          "yazili1": null,
+          "yazili2": null,
+          "perf1": null,
+          "perf2": null,
+          "proje": null
+        }
+      },
+      "Şampiyonların Özellikleri": {
+        "1_donem": {
+          "yazili1": 76.0,
+          "yazili2": null,
+          "perf1": 70.0,
+          "perf2": null
+        },
+        "2_donem": {
+          "yazili1": null,
+          "yazili2": null,
+          "perf1": null,
+          "perf2": null,
+          "proje": null
+        }
       }
     }
   },
   "Mert": {
     "password": "0389",
     "role": "student",
-    "level": "2. Seviye",
+    "level": "3. Seviye",
+    "area": "H",
     "grades": {
-      "1_donem": {
-        "yazili1": 0.0,
-        "yazili2": 73.0,
-        "perf1": 74.0,
-        "perf2": 63.0
+      "Seçmeli Runeterra:Fizyolojisi": {
+        "1_donem": {
+          "yazili1": 56.0,
+          "yazili2": null,
+          "perf1": 10.0,
+          "perf2": null
+        },
+        "2_donem": {
+          "yazili1": null,
+          "yazili2": null,
+          "perf1": null,
+          "perf2": null,
+          "proje": null
+        }
       },
-      "2_donem": {
-        "yazili1": 56.0,
-        "yazili2": null,
-        "perf1": 45.0,
-        "perf2": null,
-        "proje": 0.0
+      "Runeterra Tarihi": {
+        "1_donem": {
+          "yazili1": 41.0,
+          "yazili2": null,
+          "perf1": 35.0,
+          "perf2": null
+        },
+        "2_donem": {
+          "yazili1": null,
+          "yazili2": null,
+          "perf1": null,
+          "perf2": null,
+          "proje": null
+        }
+      },
+      "Runeterra:Bölgeler ve Şampiyonlar": {
+        "1_donem": {
+          "yazili1": 34.0,
+          "yazili2": null,
+          "perf1": 25.0,
+          "perf2": null
+        },
+        "2_donem": {
+          "yazili1": null,
+          "yazili2": null,
+          "perf1": null,
+          "perf2": null,
+          "proje": null
+        }
       }
     }
   }
